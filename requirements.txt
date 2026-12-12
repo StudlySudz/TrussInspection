@@ -1,0 +1,9 @@
+
+# Truss Plate Inspection
+# Recommended Python version: 3.11
+# Install PyTorch separately before these requirements.
+
+ultralytics==8.4.230
+opencv-python==5.1.0.95
+PyYAML==6.0.4
+numpy==2.4.6

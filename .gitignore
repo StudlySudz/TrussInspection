@@ -1,0 +1,37 @@
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Training datasets
+dataset/
+training_dataset/
+training_dataset_backup*/
+
+# Collected images
+raw_images/
+
+# Training and prediction results
+runs/
+predictions/
+
+# AI model weights
+*.pt
+
+# VS Code settings
+.vscode/
+
+# Windows files
+Thumbs.db
+Desktop.ini
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Development dependency snapshot
+requirements_snapshot.txt

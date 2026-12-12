@@ -1,0 +1,57 @@
+# Truss Plate Inspection Configuratoin
+
+# Camera settings
+camera:
+  index: 0
+  width: 1920
+  height: 1080
+  fps: 30
+
+# AI inspection settings
+inspection:
+  model: models/roof_truss_v2.pt
+  confidence: 0.25
+  image_size: 1280
+  device: auto
+
+# Image collection settings
+collection:
+  table_number: 1
+  camera_number: 1
+  capture_interval: 1.0
+  jpeg_quality: 100
+  output_folder: raw_images
+
+# Model training settings
+training:
+  base_model: yolo11n.pt
+  dataset: training_dataset/data.yaml
+  # Maximum training cycles
+  epochs: 100
+  # Training Image Resolution
+  image_size: 640
+  # Images processed per batch
+  batch_size: 16
+  # Data loading workers
+  workers: 4
+  # Early stopping threshold if no improvment is seen
+  patience: 25
+  # GPU or CPU Selection
+  device: auto
+  output_folder: runs
+  run_name: roof_truss_v2
+
+# Model testing settings
+testing:
+  image_folder: training_dataset/images/test
+  image_size: 640
+  confidence: 0.25
+  output_folder: predictions
+  run_name: roof_truss_v2
+
+# Diagnostics settings
+diagnostics:
+  model: yolo11n.pt
+  confidence: 0.5
+  image_size: 640
+  device: auto
