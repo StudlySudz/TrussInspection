@@ -35,3 +35,6 @@ Desktop.ini
 
 # Development dependency snapshot
 requirements_snapshot.txt
+
+# GitHub release assets
+release_assets/

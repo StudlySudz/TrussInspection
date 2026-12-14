@@ -240,8 +240,8 @@ Only run the GPU name command if CUDA is available.
 
 ### 8. Obtain the Trained Model
 
-The custom-trained model is not included in
-the Git repository.
+The trained model and training dataset are distributed
+seperately thorugh GitHub Releases.
 
 Create the models directory if it does not exist:
 
@@ -249,15 +249,91 @@ Create the models directory if it does not exist:
 New-Item -ItemType Directory -Path models -Force
 ```
 
-Obtain the model from the project maintainer
+Obtain the model from the GitHub Release
 and place it in the following location:
 
 ```text
 models/roof_truss_v2.pt
 ```
 
-Training datasets and test images must also be
-obtained separately if needed.
+### Release Assets
+
+| File | Size | Description |
+|---|---:|---|
+| roof_truss_v2.pt | 5.26 MiB | Trained YOLO model |
+| training_dataset_v1.zip | 766.42 MiB | Training, validation, and testing dataset |
+| SHA256SUMS.txt | Less than 1 KB | File integrity checksums |
+
+### Downloading Release Assets
+
+1. Open the Releases section of this GitHub repository.
+2. Select the appropriate release.
+3. Download the required release assets.
+
+The trained model is required for custom model inference.
+
+The dataset is only required for dataset verification,
+model training, and testing against the original test images.
+
+### Installing the Trained Model
+
+Create a folder named models in the main project
+directory if it does not already exist.
+
+Place roof_truss_v2.pt inside the models folder.
+
+The resulting path should be:
+
+    models/roof_truss_v2.pt
+
+### Installing the Training Dataset
+
+Extract training_dataset_v1.zip into the main
+TrussInspection project directory.
+
+The resulting directory structure should be:
+
+    training_dataset/
+    ├── data.yaml
+    ├── images/
+    │   ├── train/
+    │   ├── val/
+    │   └── test/
+    └── labels/
+        ├── train/
+        ├── val/
+        └── test/
+
+After extraction, verify the dataset by running:
+
+    python verify_dataset.py
+
+### Verifying Download Integrity
+
+Before installing the downloaded files, open
+PowerShell in the download directory.
+
+Verify the model:
+
+    Get-FileHash roof_truss_v2.pt -Algorithm SHA256
+
+Verify the dataset:
+
+    Get-FileHash training_dataset_v1.zip -Algorithm SHA256
+
+Compare the resulting hashes against the values
+provided in SHA256SUMS.txt.
+
+The hashes must match exactly, ignoring letter case.
+
+If a checksum does not match, download the file again
+before using it.
+
+### Additional Documentation
+
+- MODEL_CARD.md — Model information and performance.
+- DATASET_CARD.md — Dataset information and limitations.
+- THIRD_PARTY_NOTICES.md — Third-party software licenses.
 
 ### 9. Test the Camera
 
