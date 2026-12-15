@@ -1229,3 +1229,22 @@ All inspection results must be verified using
 established quality control procedures until
 the system has been appropriately validated
 and approved for production use.
+
+
+## License
+
+This software is licensed under the GNU Affero
+General Public License v3.0 (AGPL-3.0).
+
+See the LICENSE file for the complete license terms.
+
+Third-party dependencies remain subject to their
+respective licenses. See THIRD_PARTY_NOTICES.md
+for additional information.
+
+The trained model weights, training images, and
+annotations are subject to separate applicable
+licensing and distribution terms.
+
+Copyright ownership documentation is currently
+being finalized.
