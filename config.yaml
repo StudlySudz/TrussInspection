@@ -1,4 +1,4 @@
-# Truss Plate Inspection Configuratoin
+# Truss Plate Inspection Configuration
 
 # Camera settings
 camera:
@@ -34,7 +34,7 @@ training:
   batch_size: 16
   # Data loading workers
   workers: 4
-  # Early stopping threshold if no improvment is seen
+  # Early stopping threshold if no improvement is seen
   patience: 25
   # GPU or CPU Selection
   device: auto
