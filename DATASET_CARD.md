@@ -202,6 +202,23 @@ Existing manual quality control procedures must
 remain in place until the inspection system has
 been properly validated.
 
+## Metadata Sanitization
+
+The distributed dataset has been sanitized to reduce the
+exposure of sensitive image metadata.
+
+- GPS metadata was removed.
+- Original image dimensions were preserved.
+- Original image orientation was preserved.
+- Original ICC color profiles were preserved.
+- Decoded image pixels were verified to be unchanged.
+- All 137 annotation files were verified to be unchanged.
+- Original filenames and dataset splits were preserved.
+
+The original dataset remains unchanged.
+
+The sanitized distribution archive is 621.56 MiB.
+
 ## Dataset Ownership and Licensing
 
 Dataset ownership and distribution rights must

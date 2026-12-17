@@ -261,7 +261,7 @@ models/roof_truss_v2.pt
 | File | Size | Description |
 |---|---:|---|
 | roof_truss_v2.pt | 5.26 MiB | Trained YOLO model |
-| training_dataset_v1.zip | 766.42 MiB | Training, validation, and testing dataset |
+| training_dataset_v1.zip | 621.56 MiB | Training, validation, and testing dataset |
 | SHA256SUMS.txt | Less than 1 KB | File integrity checksums |
 
 ### Downloading Release Assets

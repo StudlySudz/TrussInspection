@@ -1,16 +1,11 @@
 
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
-from config_loader import load_config, get_path
+from config_loader import get_path
 
-# Load project configuration
-config = load_config()
-
-dataset_path = get_path(
-    config["training"]["dataset"]
-).parent
-
+#release and sannitise dataset paths
 release_folder = get_path("release_assets")
+dataset_path = release_folder / "training_dataset"
 
 release_folder.mkdir(
     parents=True,
