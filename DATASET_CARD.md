@@ -219,17 +219,68 @@ The original dataset remains unchanged.
 
 The sanitized distribution archive is 621.56 MiB.
 
-## Dataset Ownership and Licensing
+## Licensing
 
-Dataset ownership and distribution rights must
-be confirmed before release.
+The original images and annotations contained in
+Truss Plate Inspection Dataset v1.0 are distributed
+under the Creative Commons Attribution 4.0
+International license (CC BY 4.0).
 
-The software license does not automatically
-establish licensing rights for the training
-images or annotations.
+License identifier: CC-BY-4.0
 
-Production images must be reviewed for confidential
-company and customer information before distribution.
+Full license terms:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+### Permitted Use
+
+Subject to the license terms, users may:
+
+- Use the dataset for personal and commercial purposes.
+- Conduct research and development.
+- Train and evaluate machine learning models.
+- Modify and expand the dataset.
+- Redistribute original or modified dataset content.
+
+Appropriate attribution must be provided, a link to
+the license must be included, and any modifications
+must be indicated when sharing the licensed material.
+
+### Attribution
+
+Suggested attribution:
+
+Truss Plate Inspection Dataset v1.0
+Truss Plate Inspection Project
+https://github.com/StudlySudz/TrussInspection
+Licensed under CC BY 4.0.
+
+### Copyright and Ownership
+
+Formal copyright ownership and intellectual property
+assignment documentation are currently under review.
+
+Distribution under this license is authorized by
+the applicable rights holder(s).
+
+The pending ownership documentation does not alter
+the rights granted under this license.
+
+### Separate Software and Model Licensing
+
+This dataset license applies to the original images
+and annotations distributed with Dataset v1.0.
+
+The application source code and distributed trained
+model weights are separately licensed under AGPL-3.0.
+
+### Future Dataset Releases
+
+Future dataset releases may contain newly collected
+images and annotations distributed under different
+licensing terms.
+
+Any future licensing changes will not revoke the
+CC BY 4.0 rights granted for Dataset v1.0.
 
 ## Version History
 

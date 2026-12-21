@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Part of the Truss Plate Inspection project.
+
 
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -22,7 +25,12 @@ extensions = {
     ".webp"
 }
 
-files = [dataset_path / "data.yaml"]
+files = [
+    dataset_path / "data.yaml",
+    dataset_path / "DATASET_LICENSE.txt",
+    dataset_path / "DATASET_CARD.md"
+]
+
 
 # Collect images and annotations
 for group in ["train", "val", "test"]:

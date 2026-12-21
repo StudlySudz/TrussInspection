@@ -129,12 +129,9 @@ https://www.nvidia.com/Download/index.aspx
 Open PowerShell and clone the GitHub repository.
 
 ```powershell
-git clone <REPOSITORY_URL> TrussInspection
+git clone <https://github.com/StudlySudz/TrussInspection.git> TrussInspection
 cd TrussInspection
 ```
-
-Replace <REPOSITORY_URL> with the actual GitHub
-repository URL.
 
 Access to the private repository is required.
 
@@ -261,7 +258,7 @@ models/roof_truss_v2.pt
 | File | Size | Description |
 |---|---:|---|
 | roof_truss_v2.pt | 5.26 MiB | Trained YOLO model |
-| training_dataset_v1.zip | 621.56 MiB | Training, validation, and testing dataset |
+| training_dataset_v1.zip | 621.57 MiB | Training, validation, and testing dataset |
 | SHA256SUMS.txt | Less than 1 KB | File integrity checksums |
 
 ### Downloading Release Assets
@@ -1231,20 +1228,70 @@ the system has been appropriately validated
 and approved for production use.
 
 
-## License
+## Licensing
 
-This software is licensed under the GNU Affero
-General Public License v3.0 (AGPL-3.0).
+This project uses separate licenses for its application
+source code, trained model weights, and dataset.
 
-See the LICENSE file for the complete license terms.
+| Component | License |
+| --- | --- |
+| Application source code | AGPL-3.0-only |
+| Trained model weights | AGPL-3.0-only |
+| Dataset v1.0 | CC BY 4.0 |
 
-Third-party dependencies remain subject to their
-respective licenses. See THIRD_PARTY_NOTICES.md
+### Application Source Code
+
+The application source code is licensed under the
+GNU Affero General Public License v3.0 (AGPL-3.0).
+
+See [LICENSE](LICENSE) for the full license terms.
+
+### Trained Model Weights
+
+The distributed trained model weights are licensed
+under AGPL-3.0.
+
+The model was developed using Ultralytics YOLO11n
+and the Ultralytics training framework.
+
+See [MODEL_CARD.md](MODEL_CARD.md) for model
+information, performance, limitations, and licensing.
+
+### Dataset
+
+Truss Plate Inspection Dataset v1.0, containing
+137 images and 249 annotated joints, is licensed
+under the Creative Commons Attribution 4.0
+International license (CC BY 4.0).
+
+Commercial and noncommercial use, modification,
+and redistribution are permitted subject to the
+license terms.
+
+See the following files for additional information:
+
+- [DATASET_LICENSE.txt](DATASET_LICENSE.txt)
+- [DATASET_CARD.md](DATASET_CARD.md)
+
+Future datasets may be distributed under different
+licensing terms. These changes will not revoke
+the rights granted for Dataset v1.0.
+
+### Copyright and Ownership
+
+Formal copyright ownership and intellectual property
+assignment documentation are currently under review.
+
+Public distribution has been authorized by the
+applicable rights holder(s).
+
+The pending ownership documentation does not alter
+the rights validly granted under the applicable licenses.
+
+### Third-Party Components
+
+Third-party software and components remain subject
+to their respective licenses and copyright notices.
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 for additional information.
-
-The trained model weights, training images, and
-annotations are subject to separate applicable
-licensing and distribution terms.
-
-Copyright ownership documentation is currently
-being finalized.

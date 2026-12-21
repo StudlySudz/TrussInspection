@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Part of the Truss Plate Inspection project.
+
 
 from ultralytics import YOLO
 from config_loader import load_config, get_path, get_device

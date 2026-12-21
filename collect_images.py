@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Part of the Truss Plate Inspection project.
+
 import cv2
 import time
 from datetime import datetime

@@ -179,11 +179,39 @@ The distributed model should match this checksum.
 
 ## Licensing
 
-The model was developed using Ultralytics YOLO,
-which is subject to AGPL-3.0 licensing requirements.
+The trained model weights (`roof_truss_v2.pt`) are
+distributed under the GNU Affero General Public
+License v3.0 (AGPL-3.0).
 
-Final model distribution authorization and applicable
-licensing notices must be confirmed before release.
+This model was developed using Ultralytics YOLO11n
+pretrained weights and the Ultralytics training framework.
 
-See THIRD_PARTY_NOTICES.md for information about
-third-party software dependencies.
+### Upstream Components
+
+- Framework: Ultralytics
+- Framework version: 8.4.230
+- Base model: YOLO11n
+- Base model file: `yolo11n.pt`
+- Upstream license: AGPL-3.0
+- Upstream repository: https://github.com/ultralytics/ultralytics
+- Licensing information: https://www.ultralytics.com/license
+
+### Copyright and Ownership
+
+Distribution of the trained model has been authorized
+by the applicable rights holder(s).
+
+Formal copyright ownership and intellectual property
+assignment documentation are currently under review.
+
+Third-party copyright notices and applicable licensing
+obligations remain in effect.
+
+### Source Availability
+
+The application source code, model training scripts,
+configuration files, dependency information, and training
+dataset are made available alongside the trained model.
+
+See `LICENSE` and `THIRD_PARTY_NOTICES.md` for
+additional licensing information.
