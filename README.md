@@ -617,13 +617,25 @@ python collect_images.py
 Captures and saves camera images for future
 dataset development and model training.
 
+The image collection program includes a resizable live camera
+preview with semi-transparent capture information and keyboard
+control overlays.
+
+Operators can switch between Table 1 and Table 2 without
+restarting the program. Switching tables pauses automatic
+capture while preserving the current physical truss ID.
+
+All interface overlays are displayed only in the preview.
+Saved training images remain unaltered.
+
 Keyboard controls:
 
 | Key | Action |
 | --- | --- |
 | Spacebar | Capture a single image |
-| A | Toggle automatic image collection |
-| N | Advance to the next truss and pause automatic capture |
+| a | Toggle automatic image collection |
+| n | Advance to the next truss and pause automatic capture |
+| t | Switch between Tables
 | + | Increase capture interval |
 | - | Decrease capture interval |
 | Escape | Close the program |

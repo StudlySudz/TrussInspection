@@ -34,7 +34,7 @@ def get_next_truss_number():
     return highest_number + 1
 
 # Collection settings
-table_number = collection_config["table_number"]
+table_number = int(collection_config["table_number"])
 camera_number = collection_config["camera_number"]
 
 if collection_config["truss_number"] == "auto":
@@ -74,7 +74,18 @@ image_count = 0
 truss_image_count = 0
 last_capture = 0.0
 
-#Save an image
+# Keyboard control descriptions
+controls = [
+    ("Space", "Capture an image"),
+    ("a", "Toggle automatic capture"),
+    ("n", "Advance to the next truss"),
+    ("t", "Switch Tables"),
+    ("-", "Decrease capture interval"),
+    ("+", "Increase capture interval"),
+    ("Esc", "Quit")
+]
+
+# Save an image
 def save_image(frame):
 
     global image_count, truss_image_count
@@ -102,6 +113,100 @@ def save_image(frame):
     else:
         print("Failed to save image")
 
+# Display the keyboard control bar
+def draw_controls(preview):
+
+    height, width = preview.shape[:2]
+
+    bar_height = 120
+    bar_top = height - bar_height
+
+    # Create a transparent background overlay
+    overlay = preview.copy()
+
+    opacity = 0.5
+
+    cv2.rectangle(
+        overlay,
+        (0, bar_top),
+        (width - 1, height - 1),
+        (25, 25, 25),
+        -1
+    )
+
+    cv2.addWeighted(
+        overlay,
+        opacity,
+        preview,
+        1 - opacity,
+        0,
+        preview
+    )
+
+    # Draw the top border
+    cv2.line(
+        preview,
+        (0, bar_top),
+        (width - 1, bar_top),
+        (100, 100, 100),
+        2
+    )
+
+    # Display each keyboard control
+    for index, (key, description) in enumerate(controls):
+
+        column = index % 4
+        row = index // 4
+
+        x = int(column * width / 4) + 20
+        y = bar_top + 40 + row * 50
+
+        font = cv2.FONT_HERSHEY_SIMPLEX
+        font_scale = min(0.8, width / 2400)
+        thickness = 2
+
+        # Display the key in yellow
+        cv2.putText(
+            preview,
+            key,
+            (x, y),
+            font,
+            font_scale,
+            (0, 255, 255),
+            thickness
+        )
+
+        # Calculate the width of the key text
+        key_width = cv2.getTextSize(
+            key,
+            font,
+            font_scale,
+            thickness
+        )[0][0]
+
+        # Display the description in white
+        cv2.putText(
+            preview,
+            description,
+            (x + key_width + 15, y),
+            font,
+            font_scale,
+            (255, 255, 255),
+            thickness
+        )
+
+# Configure the preview window
+cv2.namedWindow(
+    "Training Image Collection",
+    cv2.WINDOW_NORMAL
+)
+
+cv2.resizeWindow(
+    "Training Image Collection",
+    1280,
+    720
+)
+
 # Main camera loop
 while camera.isOpened():
 
@@ -122,6 +227,28 @@ while camera.isOpened():
 
     # Create a sparate preview image
     preview = frame.copy()
+
+    # Create the capture information background
+    overlay = preview.copy()
+
+    opacity = 0.45
+
+    cv2.rectangle(
+        overlay,
+        (0, 0),
+        (350, 265),
+        (25, 25, 25),
+        -1
+    )
+
+    cv2.addWeighted(
+        overlay,
+        opacity,
+        preview,
+        1 - opacity,
+        0,
+        preview
+    )
 
     if automatic_capture:
         status = "Recording"
@@ -181,11 +308,23 @@ while camera.isOpened():
         2
     )
 
+    cv2.putText(
+        preview,
+        f"Table: {table_number} | Camera: {camera_number}",
+        (20, 240),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        1,
+        (0, 255, 255),
+        2
+    )
+
+    draw_controls(preview)
+
     cv2.imshow("Training Image Collection", preview)
 
     key = cv2.waitKey(1) & 0xFF
 
-#Keybinds
+# Keybinds
     # Manual image capture
     if key == ord(" "):
         save_image(frame)
@@ -195,7 +334,7 @@ while camera.isOpened():
     elif key == ord("a"):
         automatic_capture = not automatic_capture
 
-    #Advance to the next Physical Truss
+    # Advance to the next Physical Truss
     elif key == ord("n"):
         truss_number = max(
             truss_number + 1,
@@ -204,6 +343,12 @@ while camera.isOpened():
         truss_image_count = 0
         automatic_capture = False
         print(f"Advanced to Truss {truss_number:04d}")
+
+    # Switch between tabels
+    elif key == ord("t"):
+        table_number = 2 if table_number == 1 else 1
+        automatic_capture = False
+        print(f"Switched to Table {table_number}")
 
     # Increase or decrease capture inteval
     elif key == ord("-"):
