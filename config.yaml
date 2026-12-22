@@ -18,6 +18,7 @@ inspection:
 collection:
   table_number: 1
   camera_number: 1
+  truss_number: auto
   capture_interval: 1.0
   jpeg_quality: 100
   output_folder: raw_images

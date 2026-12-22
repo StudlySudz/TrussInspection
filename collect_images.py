@@ -12,20 +12,52 @@ config = load_config()
 camera_config = config["camera"]
 collection_config = config["collection"]
 
+# Find the next unused physical truss number
+def get_next_truss_number():
+
+    root_folder = get_path(collection_config["output_folder"])
+
+    highest_number = 0
+
+    for folder in root_folder.rglob("truss_*"):
+
+        if folder.is_dir():
+
+            number = folder.name.removeprefix("truss_")
+
+            if number.isdigit():
+                highest_number = max(
+                    highest_number,
+                    int(number)
+                )
+
+    return highest_number + 1
+
 # Collection settings
 table_number = collection_config["table_number"]
 camera_number = collection_config["camera_number"]
+
+if collection_config["truss_number"] == "auto":
+    truss_number = get_next_truss_number()
+else:
+    truss_number = int(collection_config["truss_number"])
+
 camera_index = camera_config["index"]
 capture_interval = collection_config["capture_interval"]
 
 # Create the image storage folder
-save_folder = (
-    get_path(collection_config["output_folder"])
-    / f"table_{table_number}"
-    / f"camera_{camera_number}"
-)
+def get_save_folder():
 
-save_folder.mkdir(parents=True, exist_ok=True)
+    folder = (
+        get_path(collection_config["output_folder"])
+        / f"table_{table_number}"
+        / f"camera_{camera_number}"
+        / f"truss_{truss_number:04d}"
+    )
+
+    folder.mkdir(parents=True, exist_ok=True)
+
+    return folder
 
 # Open the Camera
 camera = cv2.VideoCapture(camera_index)
@@ -39,21 +71,23 @@ if not camera.isOpened():
 # Collection variables
 automatic_capture = False
 image_count = 0
+truss_image_count = 0
 last_capture = 0.0
 
 #Save an image
 def save_image(frame):
 
-    global image_count
+    global image_count, truss_image_count
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
 
     filename = (
-        f"table_{table_number}_"
-        f"camera_{camera_number}_"
-        f"{timestamp}.jpg"
+     f"table_{table_number}_"
+     f"camera_{camera_number}_"
+     f"truss_{truss_number:04d}_"
+     f"{timestamp}.jpg"
     )
-    file_path = save_folder / filename
+    file_path = get_save_folder() / filename
 
     saved = cv2.imwrite(
         str(file_path),
@@ -63,6 +97,7 @@ def save_image(frame):
 
     if saved:
         image_count += 1
+        truss_image_count += 1
         print(f"Saved image {image_count}: {filename}")
     else:
         print("Failed to save image")
@@ -126,10 +161,31 @@ while camera.isOpened():
         2
     )
 
+    cv2.putText(
+        preview,
+        f"Current Truss: {truss_number:04d}",
+        (20, 160),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        1,
+        (255, 255, 255),
+        2
+    )
+
+    cv2.putText(
+        preview,
+        f"Truss Images: {truss_image_count}",
+        (20, 200),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        1,
+        (255, 255, 255),
+        2
+    )
+
     cv2.imshow("Training Image Collection", preview)
 
     key = cv2.waitKey(1) & 0xFF
 
+#Keybinds
     # Manual image capture
     if key == ord(" "):
         save_image(frame)
@@ -138,6 +194,16 @@ while camera.isOpened():
     # Toggle automatic capture
     elif key == ord("a"):
         automatic_capture = not automatic_capture
+
+    #Advance to the next Physical Truss
+    elif key == ord("n"):
+        truss_number = max(
+            truss_number + 1,
+            get_next_truss_number()
+        )
+        truss_image_count = 0
+        automatic_capture = False
+        print(f"Advanced to Truss {truss_number:04d}")
 
     # Increase or decrease capture inteval
     elif key == ord("-"):

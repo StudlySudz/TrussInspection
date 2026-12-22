@@ -128,8 +128,10 @@ https://www.nvidia.com/Download/index.aspx
 
 Open PowerShell and clone the GitHub repository.
 
+
 ```powershell
 git clone <https://github.com/StudlySudz/TrussInspection.git> TrussInspection
+
 cd TrussInspection
 ```
 
@@ -491,6 +493,7 @@ detections but can also increase false positives.
 | --- | --- | --- |
 | table_number | 1 | Identifies the production table. |
 | camera_number | 1 | Identifies the camera position. |
+| truss_number | auto | Selects the next unused truss number across all table and camera folders |
 | capture_interval | 1.0 | Seconds between automatic image captures. |
 | jpeg_quality | 100 | JPEG image quality. |
 | output_folder | raw_images | Location of collected images. |
@@ -620,6 +623,7 @@ Keyboard controls:
 | --- | --- |
 | Spacebar | Capture a single image |
 | A | Toggle automatic image collection |
+| N | Advance to the next truss and pause automatic capture |
 | + | Increase capture interval |
 | - | Decrease capture interval |
 | Escape | Close the program |
